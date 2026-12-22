@@ -36,6 +36,7 @@ The model is the noisy Grover Floquet unitary G(δ) = E_s U_s E_w U_w for L qubi
 ├── README.md
 ├── LICENSE                  MIT (code only)
 ├── requirements.txt
+├── data/                    frozen simulation outputs (B_*, C_*, D_*, Q_*, R_*, *.json, main_an.pkl)
 └── code/
     ├── cg.py                compiled circuit, Toffoli block, Floquet matrix
     ├── neff.py              gate sensitivities D_k, n_eff(L), kurtosis
@@ -79,9 +80,10 @@ cd code                             # all scripts run from inside code/
 
 ### 4.1 Regenerate tables and figures from saved simulation output
 
-The exact simulations are the expensive step. Their outputs (`*.npz`, `*.json`, `main_an.pkl`) are archived separately from this repository and are available on request. Place them in `code/`, then run:
+The exact simulations are the expensive step. Their outputs (80+ files, 4.7 MB: `*.npz`, `*.json`, `main_an.pkl`) are stored in [`data/`](data/). The scripts read and write in their working directory, so copy the data next to them first:
 
 ```bash
+cp ../data/* .          # from inside code/
 python3 main_an.py        # thresholds, bootstrap, model fits  -> main_an.pkl
 python3 gen_tables.py     # Table 1                            -> tabI.tex
 python3 make_figs.py      # Figs 2, 3, 4
