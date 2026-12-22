@@ -96,8 +96,8 @@ python3 fig_corr.py       # Fig. 5
 |---|---|---|
 | Sensitivities, n_eff | `python3 neff.py` | `neff_table.json` |
 | Sweep over δ, independent errors | `python3 runB.py L R seed` | `B_L*_s*.npz` |
-| Local-Z recalibration | `python3 runD.py` | `D_L*.npz` |
-| Query cost | `python3 runQ.py` | `Q_L*.npz` |
+| Local-Z recalibration | `python3 runD.py L R fractions [seed]` (`fractions`: comma-separated multiples of δ_gap) | `D_L*.npz` |
+| Query cost | `python3 runQ.py L R` | `Q_L*.npz` |
 | Bulk leakage | `python3 bulk.py; python3 bulk2.py` | `bulk.json`, `bulk_obs.json` |
 | Fine-grid check | `python3 finegrid.py` | `finegrid.json` |
 | Mirror and n_eff, correlated laws | `python3 corr_check.py; python3 corr_neff.py` | `corr_neff.json` |
